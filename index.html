@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>CodeCity · Explorador 3D</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <strong><i data-lucide="blocks"></i>CodeCity</strong><span id="name"></span
+    ><button id="open"><i data-lucide="folder-open"></i>Abrir projeto</button>
+  </header>
+  <main>
+    <aside>
+      <h3>Explorador</h3>
+      <input
+        type="search"
+        placeholder="Buscar módulo…"
+        aria-label="Buscar módulo"
+        id="search"
+      />
+      <section id="list"></section>
+      <small id="stats"></small>
+    </aside>
+    <article>
+      <div id="map"></div>
+      <small id="mode">ESTÁTICO</small>
+      <nav>
+        <button id="plus" aria-label="Aproximar">+</button
+        ><button id="minus" aria-label="Afastar">−</button
+        ><button
+          id="reset"
+          title="Enquadrar cidade"
+          aria-label="Enquadrar cidade"
+        >
+          <i data-lucide="scan"></i>
+        </button>
+      </nav>
+      <div id="detail" hidden></div>
+      <small id="hint"
+        >Altura = linhas · Cor = pasta · Arraste para girar · Roda para zoom ·
+        Botão direito para mover</small
+      >
+    </article>
+  </main>
+  <footer>
+    <div class="row">
+      <b id="title">Checkout</b
+      ><button id="run" class="primary">
+        <i data-lucide="play"></i>Finalizar pedido</button
+      ><label id="failLabel"
+        ><input id="fail" type="checkbox" /> Forçar erro</label
+      ><span id="status" role="status">Pronto para executar</span>
+    </div>
+    <div class="row" id="timeline">
+      <button id="back" aria-label="Retroceder">◀</button
+      ><button id="replay">Replay</button
+      ><button id="next" aria-label="Avançar">▶</button
+      ><input
+        id="range"
+        type="range"
+        value="0"
+        min="0"
+        max="0"
+        aria-label="Evento"
+      /><output id="count">0 / 0</output>
+    </div>
+  </footer>
+  <dialog>
+    <form method="dialog"><button style="float: right">×</button></form>
+    <h2>Abrir projeto</h2>
+    <p>
+      JS, TS e Python · até 100 módulos de 150 KB cada. Leitura estática no
+      navegador.
+    </p>
+    <button id="demo">Demo CodeCity</button>
+    <button id="local">Pasta local</button
+    ><input hidden type="file" webkitdirectory multiple id="files" />
+    <h3>GitHub público</h3>
+    <input id="repo" placeholder="dono/repositório" aria-label="Repositório" />
+    <button class="primary" id="fetchRepo">Carregar</button>
+    <p role="alert" id="notice"></p>
+  </dialog>
+  <script src="/app.js"></script>
+</html>
